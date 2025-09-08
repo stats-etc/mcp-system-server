@@ -1,0 +1,51 @@
+# Build artifacts
+target/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker files
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# Documentation
+README.md
+docs/
+
+# Test files
+tests/
+test_server.sh
+test-compose.sh
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Environment files
+.env
+.env.local
+
+# Shared directory (will be mounted)
+shared/
+test-data/
+
+# Scripts
+start_server.sh
+
+# Development files
+Dockerfile.dev

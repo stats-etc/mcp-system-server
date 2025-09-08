@@ -1,0 +1,33 @@
+{
+  "assistant": {
+    "version": "2",
+    "provider": {
+      "name": "openai",
+      "type": "openai",
+      "api_url": "https://api.openai.com/v1",
+      "low_speed_timeout_in_seconds": 30
+    }
+  },
+  "context_servers": {
+    "mcp-system-server": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "--name",
+        "mcp-system-server-zed",
+        "-v",
+        "./shared:/app/shared:rw",
+        "-v",
+        "/tmp:/tmp:rw",
+        "-e",
+        "RUST_LOG=info",
+        "mcp-system-server:latest"
+      ],
+      "env": {
+        "RUST_LOG": "info"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+services:
+  mcp-system-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp-system-server:latest
+    container_name: mcp-system-server
+    environment:
+      - RUST_LOG=info
+      - MCP_TCP_MODE=1
+      - MCP_BIND_ADDR=0.0.0.0:8080
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./shared:/app/shared:rw
+      - /tmp:/tmp:rw
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    command: ["/usr/local/bin/mcp-system-server", "--tcp"]
+
+  mcp-system-server-stdin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mcp-system-server:latest
+    container_name: mcp-system-server-stdin
+    environment:
+      - RUST_LOG=info
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./shared:/app/shared:rw
+      - /tmp:/tmp:rw
+    profiles:
+      - stdin
+    command: ["/usr/local/bin/mcp-system-server"]
+
+networks:
+  default:
+    driver: bridge
